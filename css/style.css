@@ -7417,6 +7417,545 @@ body.shop-page.shop-reviews-open::before {
     .shop-preview-actions {
         grid-template-columns: 1fr;
     }
+}
+
+/* ==================================================
+   Global UX and responsive refinement
+   Shared, cross-page sizing and spacing standards
+================================================== */
+
+:root {
+    --container: 1160px;
+    --text-xxl: clamp(2.25rem, 4.2vw, 3rem);
+    --text-xl: clamp(1.75rem, 3vw, 2.25rem);
+    --text-lg: clamp(1.3rem, 2vw, 1.55rem);
+    --text-md: 1rem;
+    --text-sm: 0.875rem;
+    --text-xs: 0.75rem;
+    --space-section: clamp(3rem, 6vw, 4.5rem);
+    --space-block: clamp(1.25rem, 2.5vw, 2rem);
+    --radius-card: 14px;
+    --shadow-subtle: 0 8px 24px rgba(31, 42, 68, 0.07);
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-width: 320px;
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+main,
+.site-header,
+.site-footer {
+    width: min(var(--container), calc(100% - 2rem));
+}
+
+main {
+    margin-inline: auto;
+}
+
+body main > section {
+    margin-block: var(--space-section);
+}
+
+h1 {
+    font-size: var(--text-xxl);
+    line-height: 1.06;
+    max-width: 760px;
+}
+
+h2 {
+    font-size: var(--text-xl);
+    line-height: 1.12;
+}
+
+h3 {
+    font-size: var(--text-lg);
+    line-height: 1.2;
+}
+
+p,
+li {
+    font-size: var(--text-sm);
+}
+
+.section-heading,
+.portfolio-lead,
+.hero-description,
+.page-hero p,
+.featured-project-copy p,
+.portfolio-card-item .card-copy p {
+    max-width: 680px;
+}
+
+.eyebrow,
+.portfolio-kicker,
+.card-type {
+    font-size: var(--text-xs);
+}
+
+.site-header {
+    min-height: 64px;
+    margin-top: 0.75rem;
+    padding: 0.55rem 1rem;
+    border-radius: 18px;
+}
+
+.logo {
+    font-size: 1rem;
+}
+
+.main-nav,
+.home-nav {
+    gap: 0.65rem;
+}
+
+.main-nav a,
+.home-nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+}
+
+.nav-button,
+.home-connect {
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+}
+
+.button,
+.card-links a,
+.resume-buttons a,
+.cta-actions a,
+.hero-actions a {
+    min-height: 44px;
+    padding: 0.7rem 1.05rem;
+    font-size: 0.875rem;
+}
+
+.card-links a,
+.resume-buttons a,
+.footer-links a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.page-hero,
+.hero,
+.about-hero {
+    min-height: min(520px, 72vh);
+    padding: clamp(3rem, 7vw, 5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.hero-image,
+.about-hero-image {
+    border-radius: var(--radius-card);
+    padding: 0.55rem;
+}
+
+.hero-image img,
+.about-hero-image img {
+    height: clamp(330px, 40vw, 430px);
+    border-radius: 10px;
+}
+
+.card-grid,
+.credential-grid,
+.quick-facts,
+.gallery-grid,
+.photo-grid,
+.skills-certs-grid,
+.portfolio-cards-grid {
+    gap: 0.9rem;
+}
+
+.card,
+.portfolio-card,
+.portfolio-card-item,
+.portfolio-panel,
+.metric-card,
+.credential-card,
+.fact-card,
+.shop-card,
+.shop-review-card,
+.resource-card,
+.service-card,
+.consultation-card,
+.contact-card {
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-subtle);
+}
+
+.portfolio-card-item,
+.resource-card,
+.service-card,
+.shop-card,
+.shop-review-card,
+.consultation-card,
+.contact-card {
+    padding: 0;
+}
+
+.portfolio-card-item .card-copy,
+.resource-card,
+.service-card,
+.shop-card,
+.shop-review-card,
+.consultation-card,
+.contact-card,
+.portfolio-panel,
+.metric-card,
+.credential-card,
+.fact-card {
+    padding: clamp(0.9rem, 2vw, 1.25rem);
+}
+
+.portfolio-card-item img,
+.resource-card img,
+.service-card img,
+.shop-card img,
+.shop-preview-cover img {
+    height: clamp(190px, 20vw, 250px);
+}
+
+.featured-project {
+    padding: clamp(1.25rem, 3vw, 2rem) 0;
+    gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.featured-project-copy h2 {
+    font-size: var(--text-xl);
+}
+
+.featured-project-copy p {
+    line-height: 1.65;
+}
+
+.featured-project-image {
+    min-height: 280px;
+    max-height: 360px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.featured-highlights {
+    gap: 0.35rem 0.75rem;
+    margin-block: 0.75rem 1rem;
+}
+
+.featured-highlights li,
+.project-mini-badges span,
+.tech-stack span,
+.badge,
+.tag,
+.pill {
+    font-size: var(--text-xs);
+}
+
+.project-mini-badges span,
+.tech-stack span {
+    padding: 0.25rem 0.48rem;
+}
+
+input,
+select,
+textarea,
+.form-control {
+    min-height: 44px;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 120px;
+}
+
+label {
+    font-size: 0.875rem;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid rgba(184, 145, 95, 0.48);
+    outline-offset: 3px;
+}
+
+.site-footer,
+.about-page .site-footer,
+.portfolio-page .site-footer,
+.services-page .site-footer,
+.resources-page .site-footer,
+.inquiry-page .site-footer,
+.consultation-page .site-footer,
+.thank-you-page .site-footer,
+.shop-page .site-footer {
+    width: min(var(--container), calc(100% - 2rem));
+    margin: 3.5rem auto 1.25rem;
+    padding: 1.25rem 0 0.5rem;
+    align-items: flex-start;
+}
+
+.footer-links {
+    gap: 0.65rem 1rem;
+}
+
+.footer-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.82rem;
+}
+
+@media (max-width: 1120px) {
+    .featured-project,
+    .portfolio-hero-reference,
+    .portfolio-resume-preview,
+    .portfolio-dual-grid,
+    .skills-certs-grid,
+    .hero,
+    .about-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-project-image {
+        width: 100%;
+    }
+
+    .portfolio-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 980px) {
+    main,
+    .site-header,
+    .site-footer {
+        width: min(var(--container), calc(100% - 1.25rem));
+    }
+
+    .site-header,
+    .home-page .site-header.home-header,
+    .about-page .site-header,
+    .portfolio-page .site-header,
+    .services-page .site-header,
+    .resources-page .site-header,
+    .inquiry-page .site-header,
+    .consultation-page .site-header,
+    .thank-you-page .site-header,
+    .shop-page .site-header {
+        width: min(var(--container), calc(100% - 1.25rem));
+        min-height: 64px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+        border-radius: var(--radius-md);
+    }
+
+    .main-nav,
+    .home-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.25rem 0.35rem;
+    }
+
+    .main-nav a,
+    .home-nav a {
+        padding-inline: 0.4rem;
+    }
+
+    .nav-button,
+    .home-connect {
+        align-self: flex-start;
+        margin-top: 0.15rem;
+    }
+
+    .card-grid,
+    .credential-grid,
+    .quick-facts,
+    .gallery-grid,
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-hero,
+    .hero,
+    .about-hero {
+        min-height: auto;
+    }
+
+    .hero-image img,
+    .about-hero-image img {
+        height: clamp(300px, 58vw, 420px);
+    }
+}
+
+@media (max-width: 760px) {
+    :root {
+        --space-section: 2.75rem;
+    }
+
+    body main > section {
+        margin-block: var(--space-section);
+    }
+
+    h1 {
+        font-size: clamp(1.75rem, 8vw, 2.125rem);
+    }
+
+    h2 {
+        font-size: clamp(1.45rem, 6.5vw, 1.75rem);
+    }
+
+    h3 {
+        font-size: clamp(1.15rem, 5vw, 1.25rem);
+    }
+
+    p,
+    li {
+        font-size: 0.875rem;
+    }
+
+    main,
+    .site-header,
+    .site-footer {
+        width: calc(100% - 1rem);
+    }
+
+    .site-header {
+        padding: 0.55rem 0.75rem;
+    }
+
+    .main-nav,
+    .home-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .main-nav a,
+    .home-nav a {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.45rem 0.25rem;
+        text-align: center;
+        font-size: 0.78rem;
+    }
+
+    .nav-button,
+    .home-connect {
+        width: 100%;
+    }
+
+    .card-grid,
+    .credential-grid,
+    .quick-facts,
+    .gallery-grid,
+    .photo-grid,
+    .portfolio-cards-grid,
+    .skills-certs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-highlights,
+    .services-grid,
+    .project-grid,
+    .shop-grid,
+    .shop-review-cards,
+    .shop-preview-gallery,
+    .shop-preview-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions,
+    .cta-actions,
+    .resume-actions,
+    .card-links,
+    .resume-buttons {
+        width: 100%;
+    }
+
+    .hero-actions a,
+    .cta-actions a,
+    .resume-actions a,
+    .card-links a,
+    .resume-buttons a {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-image img,
+    .about-hero-image img,
+    .portfolio-card-item img,
+    .resource-card img,
+    .service-card img,
+    .shop-card img,
+    .shop-preview-cover img {
+        height: clamp(220px, 70vw, 320px);
+    }
+
+    .featured-project-image {
+        min-height: 220px;
+        max-height: 300px;
+    }
+
+    .site-footer,
+    .about-page .site-footer,
+    .portfolio-page .site-footer,
+    .services-page .site-footer,
+    .resources-page .site-footer,
+    .inquiry-page .site-footer,
+    .consultation-page .site-footer,
+    .thank-you-page .site-footer,
+    .shop-page .site-footer {
+        width: calc(100% - 1rem);
+        margin-top: 2.5rem;
+        flex-direction: column;
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .footer-links a {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 390px) {
+    .footer-links {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 
     .shop-toolbar {
         flex-direction: column;
@@ -7433,5 +7972,153 @@ body.shop-page.shop-reviews-open::before {
 
     .shop-card-actions {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Responsive image proportions ---------- */
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+html {
+    overflow-x: clip;
+}
+
+.media-frame {
+    position: relative;
+    overflow: hidden;
+}
+
+.media-frame--wide {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 360px;
+}
+
+.media-frame--portrait {
+    width: clamp(280px, 30vw, 370px);
+    min-width: 0;
+    max-height: 430px;
+    aspect-ratio: 0.87;
+}
+
+.media-frame--editorial {
+    width: min(100%, 380px);
+    max-height: 350px;
+    aspect-ratio: 4 / 3;
+    margin-inline: auto;
+}
+
+.media-frame > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-page .hero-circle-outer {
+    width: clamp(300px, 30vw, 390px);
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+}
+
+.about-page .about-arch-frame.media-frame--portrait {
+    width: clamp(280px, 30vw, 370px);
+    min-width: 0;
+    max-height: 430px;
+    aspect-ratio: 0.87;
+}
+
+.about-page .about-arch-frame img {
+    object-position: center 38%;
+}
+
+.about-story-photo img {
+    min-height: 0;
+}
+
+.image-card-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.image-thumbnail,
+.moment-grid img,
+.portfolio-page .photo-grid img {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.about-page .moment-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.portfolio-page .photo-grid img {
+    max-height: 180px;
+}
+
+.featured-project-image {
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+}
+
+.shop-product-preview {
+    min-height: 0;
+    aspect-ratio: 1.5;
+}
+
+.shop-preview-cover {
+    width: 100%;
+    min-height: 0;
+    max-height: 380px;
+    aspect-ratio: 4 / 5;
+}
+
+.shop-preview-cover img {
+    height: 100%;
+}
+
+@media (max-width: 760px) {
+    .home-page .hero-circle-outer {
+        width: clamp(240px, 78vw, 300px);
+    }
+
+    .about-page .about-arch-frame.media-frame--portrait {
+        width: clamp(250px, 78vw, 300px);
+        max-height: 350px;
+    }
+
+    .media-frame--wide {
+        max-height: 300px;
+    }
+
+    .shop-preview-cover {
+        max-height: 300px;
+    }
+
+    .shop-product-preview {
+        aspect-ratio: 1.4;
+    }
+
+    .about-page .moment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 980px) {
+    .home-page .home-featured {
+        width: 100%;
+        margin-left: 0;
     }
 }

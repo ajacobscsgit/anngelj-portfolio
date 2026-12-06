@@ -66,14 +66,14 @@
 
     function resolveContactEmailHint(formType) {
         if (formType === "contact") {
-            return "hello@anngelj.com";
+            return "hello.anngelj@gmail.com";
         }
 
         if (formType === "service" || formType === "launch") {
-            return "services@anngelj.com";
+            return "hello.anngelj@gmail.com";
         }
 
-        return "hello@anngelj.com";
+        return "hello.anngelj@gmail.com";
     }
 
     function resolveThankYouType(formType) {
